@@ -1,3 +1,8 @@
+let gender = prompt("Enter your gender (male/female):").toLowerCase();
+
+let maleGaali = ["bkl", "ch**tya", "g**du", "harami", "motherboard"];
+let femaleGaali = ["kuttiya", "kam*ni", "suar", "chomu"];
+
 let ans = document.getElementById("ans")
 
 function getAns(){
@@ -21,6 +26,14 @@ function getAns(){
 
     setTimeout(()=>{
         new Audio("fahh.mp3").play()
-        ans.innerText = "Tujhe Itna bhi nahi aata bkl..."
+        if(gender === "male"){
+            let randomIndex = Math.floor(Math.random() * maleGaali.length);
+            ans.innerHTML = `Itna bhi nahi aata tujhe ${maleGaali[randomIndex]}...`
+        } else if(gender === "female"){
+            let randomIndex = Math.floor(Math.random() * femaleGaali.length);
+            ans.innerHTML = `Itna bhi nahi aata tujhe ${femaleGaali[randomIndex]}...`
+        }else{
+            ans.innerHTML = "Tujhe tera gender nahi pata, chakka hai tu...."
+        }
     }, 14000)
 }
